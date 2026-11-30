@@ -93,10 +93,10 @@ $$
 $X^TX$ 是 $n\times n$ 矩阵，但它的秩满足：
 
 $$
-\operatorname{rank}(X^TX)=\operatorname{rank}(X)\le\min(m,n)
+\mathrm{rank}(X^TX)=\mathrm{rank}(X)\le\min(m,n)
 $$
 
-当**特征数多于样本数**（$n>m$），或者特征之间存在线性相关时，$\operatorname{rank}(X^TX)<n$，矩阵不满秩，行列式为 0，不能求逆。
+当**特征数多于样本数**（$n>m$），或者特征之间存在线性相关时，$\mathrm{rank}(X^TX)<n$，矩阵不满秩，行列式为 0，不能求逆。
 
 **例子**：2 个样本、3 个特征。
 
@@ -153,7 +153,7 @@ $$
 
 ### 4. 岭回归为什么能压缩不重要的参数
 
-考虑 $X^TX$ 为对角矩阵 $\operatorname{diag}(d_1,\dots,d_n)$ 的情形，其中 $d_j=\sum_i x_{ij}^2$。记 $b=X^Ty$，最小二乘解为 $\hat w_j=b_j/d_j$。
+考虑 $X^TX$ 为对角矩阵 $\mathrm{diag}(d_1,\dots,d_n)$ 的情形，其中 $d_j=\sum_i x_{ij}^2$。记 $b=X^Ty$，最小二乘解为 $\hat w_j=b_j/d_j$。
 
 把平方误差展开并配方：
 
@@ -197,7 +197,7 @@ $$
 
 λ 越大，两个参数都越小，但不重要的 $w_2$ 下降得更快。
 
-一般情况下 $X^TX$ 不是对角矩阵。对它做特征分解 $X^TX=Q\operatorname{diag}(\mu_i)Q^T$，在每个特征向量方向上，收缩系数为 $\mu_i/(\mu_i+\lambda)$。结论相同：**数据信息少（特征值小）的方向，被压缩得最多。**
+一般情况下 $X^TX$ 不是对角矩阵。对它做特征分解 $X^TX=Q\mathrm{diag}(\mu_i)Q^T$，在每个特征向量方向上，收缩系数为 $\mu_i/(\mu_i+\lambda)$。结论相同：**数据信息少（特征值小）的方向，被压缩得最多。**
 
 这也解释了特征高度相关时的情况：最小二乘可能得到 $[50,-47]$ 这类一正一负、互相抵消的大系数。它们对应特征值很小的方向，岭回归会把这类系数压成更稳定的结果。
 
@@ -235,7 +235,7 @@ $$
 在同样的对角情形下，每个参数单独优化 $d_j(w_j-\hat w_j)^2+\lambda|w_j|$，得到**软阈值**解：
 
 $$
-w_j=\operatorname{sign}(\hat w_j)\cdot\max\!\left(|\hat w_j|-\frac{\lambda}{2d_j},\;0\right)
+w_j=\mathrm{sign}(\hat w_j)\cdot\max\!\left(|\hat w_j|-\frac{\lambda}{2d_j},\;0\right)
 $$
 
 - 岭回归是**按比例缩小**，参数通常不会恰好为 0。
